@@ -43,28 +43,40 @@ int main() {
             
         }
             else if(secim == 2) {
-                islemsayaci++;
-                if (bakiye == 0) {
-                    printf("\npara cekme islemini yapamazsiniz.\n");    
+                if (bakiye <= 0) {
+                    printf("\nBakiyeniz 0$, para cekme islemini yapamazsiniz.\n\n");    
                     goto A;
-                    }
+                }
+                if (limit >= 500) {
+                    printf("\nGunluk 500$ cekim limitiniz dolmustur. Bugun daha fazla cekemezsiniz.\n\n");
+                    goto A;
+                }
                     
-                printf("cekmek istediginiz miktari giriniz: ");
+                printf("Kalan gunluk cekim limitiniz: %d$\n", 500 - limit);
+                printf("Cekmek istediginiz miktari giriniz (Iptal icin 0): ");
                 scanf("%d",&cekme);
-                    while(cekme > bakiye || cekme<=0 || limit + cekme > 500) {
-                        limit = limit + cekme;
-                        printf("bu miktarda parayi cekemezsin.");
-                        printf("\ntekrar miktari giriniz.");
-                        scanf("%d", &cekme);
-                        
-                            if(limit <= 500) {
-                                printf("cekme islemini artik yapamazsin.");
-                                goto A;
-                            }
+
+                while(cekme != 0 && (cekme > bakiye || cekme < 0 || limit + cekme > 500)) {
+                    if (cekme < 0) {
+                        printf("Gecersiz miktar! Pozitif bir sayi giriniz.\n");
+                    } else if (cekme > bakiye) {
+                        printf("Yetersiz bakiye! Mevcut bakiyeniz: %d$\n", bakiye);
+                    } else {
+                        printf("Gunluk limiti astiniz! En fazla %d$ daha cekebilirsiniz.\n", 500 - limit);
                     }
+                    printf("Tekrar miktari giriniz (Iptal icin 0): ");
+                    scanf("%d", &cekme);
+                }
+
+                if (cekme == 0) {
+                    printf("Para cekme islemi iptal edildi.\n\n");
+                    goto A;
+                }
                     
+                islemsayaci++;
                 bakiye = bakiye - cekme;
-                printf("Paraniz cekildi.\nkalan paran-->%d$",bakiye);
+                limit = limit + cekme;
+                printf("Paraniz cekildi.\nKalan bakiyeniz-->%d$\nKalan gunluk limitiniz-->%d$\n", bakiye, 500 - limit);
             }
                 else if(secim == 3) {
                     islemsayaci++;
