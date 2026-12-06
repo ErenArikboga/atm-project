@@ -1,9 +1,7 @@
 # atm-project
 ATM simulation written in the C language
-# ATM Projesi
-C ile yazılmış konsol tabanlı ATM simülasyonu.
 
-## features
+## Features
 - Login with password (limited right)
 - Balance viewing, deposit/withdrawal
 - Changing password
