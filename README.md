@@ -6,6 +6,7 @@ ATM simulation written in the C language.
 
 - Login with password (limited attempts)
 - Balance viewing, deposit and withdrawal
+- Daily withdrawal limit
 - Changing password
 
 ## Usage
