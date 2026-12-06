@@ -1,11 +1,15 @@
 # atm-project
-ATM simulation written in the C language
+
+ATM simulation written in the C language.
 
 ## Features
-- Login with password (limited right)
-- Balance viewing, deposit/withdrawal
+
+- Login with password (limited attempts)
+- Balance viewing, deposit and withdrawal
 - Changing password
 
-## Operating
+## Usage
+
+bash
 gcc atm.c -o atm
 ./atm
